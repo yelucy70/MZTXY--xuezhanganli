@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>名侦探学院 - 要做就做南波万！</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif; line-height: 1.6; color: #333; overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ===== Navigation ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(0,0,0,0.75); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  display: flex; justify-content: center; align-items: center; padding: 0 20px; height: 60px;
+}
+.nav a {
+  color: #fff; font-size: 14px; padding: 8px 18px; border-radius: 20px; transition: background .3s, color .3s; white-space: nowrap;
+}
+.nav a:hover, .nav a.active { background: rgba(255,152,0,0.85); color: #fff; }
+
+/* ===== Section Common ===== */
+.section { min-height: 100vh; padding: 100px 60px 60px; }
+.section-dark { background: #1a1a2e; color: #f0f0f0; }
+.section-light { background: #fafafa; color: #333; }
+.section-title {
+  text-align: center; font-size: 36px; font-weight: 700; margin-bottom: 50px; position: relative;
+}
+.section-dark .section-title { color: #ffb347; }
+.section-light .section-title { color: #e65100; }
+.section-title::after {
+  content: ''; display: block; width: 60px; height: 4px; border-radius: 2px;
+  background: #ff9800; margin: 12px auto 0;
+}
+
+/* ===== Section 1: Hero ===== */
+.hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 30px; padding-top: 40px; }
+.hero-carousel {
+  flex: 2; min-width: 300px; max-width: 700px; position: relative; border-radius: 16px; overflow: hidden; height: 55vh;
+}
+.hero-carousel .slides { display: flex; transition: transform .5s ease; height: 100%; }
+.hero-carousel .slide { min-width: 100%; height: 100%; }
+.hero-carousel .slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; cursor: pointer; }
+.hero-carousel .arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
+  background: rgba(0,0,0,0.5); color: #fff; font-size: 28px; width: 44px; height: 44px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .3s;
+}
+.hero-carousel .arrow:hover { background: rgba(255,152,0,0.8); }
+.hero-carousel .arrow-left { left: 12px; }
+.hero-carousel .arrow-right { right: 12px; }
+.hero-carousel .dots { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+.hero-carousel .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: background .3s; }
+.hero-carousel .dot.active { background: #ff9800; }
+
+.hero-logo { flex: 1; min-width: 200px; max-width: 380px; display: flex; align-items: center; justify-content: center; height: 55vh; }
+.hero-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ===== Section 1 Override ===== */
+#hero.section { min-height: auto; padding-bottom: 40px; }
+
+.hero-slogan {
+  width: 100%; text-align: center; margin-bottom: 20px;
+  font-size: 48px; font-weight: 700; letter-spacing: 4px; line-height: 1.4;
+  color: #ff9800;
+  -webkit-text-stroke: 1.5px #d32f2f;
+  font-family: "ZCOOL KuaiLe", "STKaiti", "KaiTi", "PingFang SC", "Microsoft YaHei", cursive;
+}
+.hero-slogan span {
+  display: inline-block;
+  animation: float 2.5s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* ===== Section 2: Intro ===== */
+.intro-content { max-width: 900px; margin: 0 auto; }
+.intro-opening { font-size: 18px; line-height: 1.8; margin-bottom: 40px; text-align: center; }
+.intro-highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; margin-bottom: 40px; }
+.highlight-card {
+  background: rgba(255,152,0,0.08); border-left: 4px solid #ff9800; padding: 24px; border-radius: 0 12px 12px 0;
+}
+.section-dark .highlight-card { background: rgba(255,152,0,0.1); }
+.highlight-card h3 { color: #ff9800; font-size: 20px; margin-bottom: 10px; }
+.highlight-card p { font-size: 15px; line-height: 1.7; }
+.intro-core { font-size: 16px; line-height: 1.8; margin-bottom: 30px; text-align: center; }
+.intro-quote {
+  text-align: center; font-size: 28px; font-weight: 700; color: #ffb347;
+  padding: 30px; position: relative; margin-bottom: 30px;
+}
+.section-light .intro-quote { color: #e65100; }
+.intro-quote::before, .intro-quote::after {
+  font-size: 60px; color: #ff9800; opacity: 0.3; position: absolute; line-height: 1;
+}
+.intro-quote::before { content: '\201C'; top: 0; left: 20px; }
+.intro-quote::after { content: '\201D'; bottom: -20px; right: 20px; }
+.intro-closing { text-align: center; font-size: 16px; line-height: 1.8; }
+
+/* ===== Section 3: Videos ===== */
+.video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1100px; margin: 0 auto; }
+.video-card { border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform .3s; }
+.video-card:hover { transform: translateY(-4px); }
+.video-wrapper { position: relative; aspect-ratio: 16/9; background: #000; cursor: pointer; }
+.video-wrapper video { width: 100%; height: 100%; object-fit: cover; }
+.video-cover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #111; }
+.video-cover img { width: 100%; height: 100%; object-fit: cover; }
+.play-btn {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 64px; height: 64px; border-radius: 50%; background: rgba(255,152,0,0.9);
+  display: flex; align-items: center; justify-content: center; transition: transform .3s;
+}
+.play-btn::after {
+  content: ''; width: 0; height: 0; border-style: solid; border-width: 12px 0 12px 22px;
+  border-color: transparent transparent transparent #fff; margin-left: 4px;
+}
+.video-wrapper:hover .play-btn { transform: translate(-50%, -50%) scale(1.1); }
+.video-title { padding: 14px 16px; font-size: 15px; font-weight: 600; text-align: center; color: #333; }
+
+/* ===== Video Modal ===== */
+.video-modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 2000;
+  display: none; align-items: center; justify-content: center; padding: 40px;
+}
+.video-modal-overlay.show { display: flex; }
+.video-modal-content { position: relative; max-width: 900px; width: 100%; }
+.video-modal-content video { width: 100%; border-radius: 12px; background: #000; }
+.video-modal-close {
+  position: absolute; top: -40px; right: 0; font-size: 32px; color: #fff; cursor: pointer;
+  width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+  transition: color .3s;
+}
+.video-modal-close:hover { color: #ff9800; }
+.video-modal-error {
+  text-align: center; color: #ff6b6b; padding: 20px; background: rgba(0,0,0,0.8);
+  border-radius: 12px; font-size: 14px; margin-top: 10px;
+}
+
+/* ===== Section 4: Members ===== */
+.bubble-container {
+  position: relative; width: 100%; max-width: 1200px; margin: 0 auto; min-height: 700px;
+}
+.bubble {
+  position: absolute; display: flex; flex-direction: column; align-items: center; cursor: pointer;
+  transition: transform .3s;
+  animation: bubbleFloat 3s ease-in-out infinite;
+}
+.bubble:hover { transform: scale(1.08); }
+.bubble-circle {
+  border-radius: 50%; overflow: hidden; border: 3px solid;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.bubble-circle img { width: 100%; height: 100%; object-fit: cover; }
+.bubble-name { margin-top: 8px; font-size: 14px; font-weight: 600; text-align: center; }
+.section-dark .bubble-name { color: #f0f0f0; }
+.section-light .bubble-name { color: #333; }
+@keyframes bubbleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 2000;
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-overlay.show { display: flex; }
+.modal-content {
+  background: #fff; border-radius: 16px; max-width: 520px; width: 100%; max-height: 85vh;
+  overflow-y: auto; padding: 30px; position: relative; color: #333;
+}
+.modal-close {
+  position: absolute; top: 12px; right: 16px; font-size: 24px; color: #999; cursor: pointer;
+  width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; transition: background .3s;
+}
+.modal-close:hover { background: #f0f0f0; }
+.modal-avatar { width: 100px; height: 100px; border-radius: 50%; overflow: hidden; margin: 0 auto 12px; border: 3px solid #ff9800; cursor: pointer; }
+.modal-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.modal-name { text-align: center; font-size: 22px; font-weight: 700; color: #e65100; }
+.modal-subtitle { text-align: center; font-size: 14px; color: #999; margin-bottom: 10px; }
+.modal-info { text-align: center; font-size: 13px; color: #666; margin-bottom: 4px; }
+.modal-daily { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+.modal-daily-img { aspect-ratio: 1; border-radius: 8px; overflow: hidden; cursor: pointer; transition: transform .2s; }
+.modal-daily-img:hover { transform: scale(1.05); }
+.modal-daily-img img { width: 100%; height: 100%; object-fit: cover; }
+.modal-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; justify-content: center; }
+.modal-tag {
+  background: linear-gradient(135deg, #ff9800, #ffb347); color: #fff; padding: 4px 14px;
+  border-radius: 20px; font-size: 13px; font-weight: 500;
+}
+.modal-quotes { margin-bottom: 16px; }
+.modal-quote-item { text-align: center; font-style: italic; font-size: 14px; color: #666; padding: 4px 10px; line-height: 1.7; }
+.modal-section-title { font-size: 15px; font-weight: 700; color: #e65100; margin-bottom: 8px; margin-top: 16px; border-left: 3px solid #ff9800; padding-left: 10px; }
+.modal-achievements ul { padding-left: 18px; font-size: 13px; line-height: 1.8; color: #555; }
+.modal-weibo-link {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: linear-gradient(135deg, #e6162d, #ff4d4d);
+  color: #fff; text-decoration: none;
+  padding: 12px 24px; border-radius: 30px;
+  margin-top: 20px; font-weight: 600;
+  transition: transform .2s, box-shadow .2s;
+}
+.modal-weibo-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(230, 22, 45, 0.4);
+}
+.modal-weibo-link svg { width: 20px; height: 20px; }
+
+/* Image Lightbox */
+.lightbox-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 3000;
+  display: none; align-items: center; justify-content: center; padding: 40px; cursor: pointer;
+}
+.lightbox-overlay.show { display: flex; }
+.lightbox-overlay img { max-width: 90%; max-height: 90%; object-fit: contain; border-radius: 8px; }
+.lightbox-close { position: absolute; top: 20px; right: 30px; font-size: 36px; color: #fff; cursor: pointer; }
+
+/* ===== Section 5: Related Shows ===== */
+.shows-row { display: flex; gap: 24px; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+.show-card {
+  flex: 1; min-width: 220px; max-width: 260px; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform .3s;
+}
+.section-dark .show-card { background: #16213e; }
+.section-light .show-card { background: #fff; }
+.show-card:hover { transform: translateY(-4px); }
+.show-cover { aspect-ratio: 2/3; overflow: hidden; background: #16213e; }
+.show-cover img { width: 100%; height: 100%; object-fit: contain; }
+.show-info { padding: 16px; }
+.show-name { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.show-desc { font-size: 13px; color: #888; margin-bottom: 12px; line-height: 1.6; }
+.show-btn {
+  display: inline-block; background: linear-gradient(135deg, #ff9800, #ffb347); color: #fff;
+  padding: 8px 20px; border-radius: 20px; font-size: 14px; font-weight: 600; transition: opacity .3s;
+}
+.show-btn:hover { opacity: 0.85; }
+
+/* ===== Section 6: CTA ===== */
+.cta-section { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 50vh; text-align: center; }
+.cta-slogan { font-size: 24px; font-weight: 600; margin-bottom: 40px; color: #e65100; }
+.cta-buttons { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+.cta-btn {
+  display: flex; align-items: center; gap: 10px; padding: 14px 32px;
+  border-radius: 50px; font-size: 16px; font-weight: 600; color: #fff;
+  transition: transform .3s, box-shadow .3s;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.3); }
+.cta-mango { background: linear-gradient(135deg, #ff6d00, #ff9800); }
+.cta-weibo { background: linear-gradient(135deg, #e6162d, #ff4d4d); }
+.cta-icon { width: 24px; height: 24px; }
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .section { padding: 70px 16px 40px; }
+  .nav {
+    height: 50px;
+    gap: 0;
+    padding: 0 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav a { font-size: 11px; padding: 6px 8px; }
+  .nav a:last-child { margin-right: 8px; }
+
+  .hero { padding-top: 50px; flex-direction: column; gap: 20px; }
+  .hero-carousel { max-width: 100%; width: 100%; }
+  .hero-logo { max-width: 160px; }
+  .hero-logo img { max-height: 200px; }
+  .hero-slogan { font-size: 18px; letter-spacing: 1px; }
+
+  .section-title { font-size: 24px; margin-bottom: 30px; }
+  .section-title::after { width: 40px; height: 3px; margin: 8px auto 0; }
+
+  .intro-content { padding: 0 4px; }
+  .intro-opening { font-size: 15px; }
+  .intro-content h3 { font-size: 18px !important; margin-bottom: 16px !important; }
+  .highlight-card { padding: 16px; }
+  .highlight-card h3 { font-size: 16px; }
+  .highlight-card p { font-size: 13px; }
+  .intro-core { font-size: 14px; }
+  .intro-quote { font-size: 16px; padding: 20px; }
+  .intro-closing { font-size: 14px; }
+
+  .video-grid { grid-template-columns: 1fr; gap: 20px; padding: 0 8px; }
+  .video-card { max-width: 100%; }
+  .video-title { padding: 10px 12px; font-size: 13px; }
+
+  .bubble-container { min-height: 600px; }
+
+  .shows-row { flex-direction: column; align-items: center; gap: 16px; }
+  .show-card { max-width: 100%; width: 100%; }
+  .show-info { padding: 12px; }
+  .show-name { font-size: 15px; }
+  .show-desc { font-size: 12px; }
+
+  .cta-section { min-height: 40vh; padding: 40px 16px; }
+  .cta-slogan { font-size: 18px; margin-bottom: 24px; }
+  .cta-buttons { gap: 12px; }
+  .cta-btn { padding: 12px 24px; font-size: 14px; }
+
+  .modal-content { margin: 10px; padding: 16px; max-height: 80vh; }
+  .modal-close { top: 8px; right: 12px; }
+  .modal-avatar { width: 80px; height: 80px; }
+  .modal-name { font-size: 18px; }
+  .modal-subtitle { font-size: 12px; }
+  .modal-info { font-size: 11px; }
+  .modal-daily { gap: 6px; }
+  .modal-tag { font-size: 11px; padding: 3px 10px; }
+  .modal-quote-item { font-size: 12px; }
+  .modal-section-title { font-size: 13px; margin-top: 12px; }
+  .modal-achievements ul { font-size: 12px; }
+
+  .lightbox-overlay { padding: 20px; }
+}
+
+@media (max-width: 480px) {
+  .hero-slogan { font-size: 16px; }
+  .hero-logo { max-width: 120px; }
+  .hero-logo img { max-height: 150px; }
+  .bubble-container { min-height: 750px; }
+}
+
+/* ===== Scroll Animation ===== */
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <a href="#hero">群像+Logo</a>
+  <a href="#intro">综艺介绍</a>
+  <a href="#videos">高光名场面</a>
+  <a href="#members">学长介绍</a>
+  <a href="#shows">关联综艺</a>
+  <a href="#cta">立即观看</a>
+</nav>
+
+<!-- Section 1: Hero -->
+<section id="hero" class="section section-dark">
+  <div class="hero-slogan" id="hero-slogan">名侦探学院&emsp;要做就做南波万！</div>
+  <div class="hero">
+    <div class="hero-carousel">
+      <div class="slides" id="carousel-slides">
+        <div class="slide"><img src="assets/images/group/名学群像1.jpg" alt="名学群像1"></div>
+        <div class="slide"><img src="assets/images/group/名学群像2.jpg" alt="名学群像2"></div>
+        <div class="slide"><img src="assets/images/group/名学群像3.jpg" alt="名学群像3"></div>
+        <div class="slide"><img src="assets/images/group/名学群像4.jpg" alt="名学群像4"></div>
+        <div class="slide"><img src="assets/images/group/名学群像5.jpg" alt="名学群像5"></div>
+        <div class="slide"><img src="assets/images/group/名学群像6.jpg" alt="名学群像6"></div>
+        <div class="slide"><img src="assets/images/group/名学群像7.jpg" alt="名学群像7"></div>
+        <div class="slide"><img src="assets/images/group/名学群像8.jpg" alt="名学群像8"></div>
+      </div>
+      <button class="arrow arrow-left" onclick="carouselMove(-1)">&#10094;</button>
+      <button class="arrow arrow-right" onclick="carouselMove(1)">&#10095;</button>
+      <div class="dots" id="carousel-dots"></div>
+    </div>
+    <div class="hero-logo">
+      <img src="assets/images/logo/名侦探学院logo.png" alt="名侦探学院Logo">
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Intro -->
+<section id="intro" class="section section-light">
+  <h2 class="section-title fade-in">关于名侦探学院</h2>
+  <div class="intro-content">
+    <p class="intro-opening fade-in">这不仅是一档综艺，更是一场关于智力、团魂与少年感的极致盛宴。如果你渴望在满屏的娱乐中寻找一份清醒的逻辑与纯粹的热血，那么《名侦探学院》绝对是你的不二之选。</p>
+
+    <h3 style="text-align:center;font-size:22px;margin-bottom:24px;color:#e65100;" class="fade-in">为什么值得入坑？</h3>
+    <div class="intro-highlights">
+      <div class="highlight-card fade-in">
+        <h3>智商的天花板</h3>
+        <p>这里汇聚了来自顶级名校的学霸，在高压的规则下进行脑力博弈。无论是复杂的推理解密，还是瞬息万变的心理战，都能让你体验到"脑细胞疯狂燃烧"的快感。</p>
+      </div>
+      <div class="highlight-card fade-in">
+        <h3>不仅仅是学霸</h3>
+        <p>他们拥有有趣的灵魂和极佳的综艺感。在这里，你会看到名校光环下的少年们最真实、最幽默、甚至有点"中二"的一面。</p>
+      </div>
+      <div class="highlight-card fade-in">
+        <h3>最极致的团魂</h3>
+        <p>从最初的竞争对手到并肩作战的挚友，他们诠释了什么是真正的"顶峰相见"。那种彼此信任、互相托付的默契，让这档节目在硬核推理之外，多了一份让人泪目的温情。</p>
+      </div>
+    </div>
+
+    <p class="intro-core fade-in">节目涵盖了大型实景解密、沉浸式剧情演绎以及各类原创策略游戏。每一季都在突破自我，从简单的游戏对战演变成拥有宏大世界观的叙事体验。</p>
+
+    <div class="intro-quote fade-in">在这里，逻辑是武器，善良是底色，而少年永远发光。</div>
+
+    <p class="intro-closing fade-in">如果你厌倦了剧本安排的尴尬，想看一场智力在线、审美高级、情感真挚的群像秀，那就翻开《名侦探学院》的篇章，和这群少年一起，在真相中寻找光芒吧！</p>
+  </div>
+</section>
+
+<!-- Section 3: Videos -->
+<section id="videos" class="section section-dark">
+  <h2 class="section-title fade-in">学长的高光和名场面</h2>
+  <div class="video-grid">
+    <div class="video-card fade-in">
+      <div class="video-wrapper" onclick="openVideoModal('assets/videos/名学群像高然混剪.mp4')">
+        <div class="video-cover"><img src="assets/images/covers-video/名学群像高燃剪辑封面.jpg" alt="名学群像高然混剪"></div>
+        <div class="play-btn"></div>
+      </div>
+      <div class="video-title">名学群像高然混剪</div>
+    </div>
+    <div class="video-card fade-in">
+      <div class="video-wrapper" onclick="openVideoModal('assets/videos/三代仙子下凡实录.mp4')">
+        <div class="video-cover"><img src="assets/images/covers-video/三代仙子下凡实录封面.jpg" alt="三代仙子下凡实录"></div>
+        <div class="play-btn"></div>
+      </div>
+      <div class="video-title">三代仙子下凡实录</div>
+    </div>
+    <div class="video-card fade-in">
+      <div class="video-wrapper" onclick="openVideoModal('assets/videos/心理学威慑力吓哭JOJO.mp4')">
+        <div class="video-cover"><img src="assets/images/covers-video/心理学威慑力吓哭JOJO封面.jpg" alt="心理学威慑力吓哭JOJO"></div>
+        <div class="play-btn"></div>
+      </div>
+      <div class="video-title">心理学威慑力"吓哭"JOJO</div>
+    </div>
+    <div class="video-card fade-in">
+      <div class="video-wrapper" onclick="openVideoModal('assets/videos/楚门的世界高光推理.mp4')">
+        <div class="video-cover"><img src="assets/images/covers-video/楚门的世界高光推理封面.jpg" alt="楚门的世界高光推理"></div>
+        <div class="play-btn"></div>
+      </div>
+      <div class="video-title">楚门的世界高光推理</div>
+    </div>
+    <div class="video-card fade-in">
+      <div class="video-wrapper" onclick="openVideoModal('assets/videos/欧皇言出法随名场面.mp4')">
+        <div class="video-cover"><img src="assets/images/covers-video/欧皇言出法随名场面封面.jpg" alt="欧皇言出法随名场面"></div>
+        <div class="play-btn"></div>
+      </div>
+      <div class="video-title">欧皇言出法随名场面</div>
+    </div>
+    <div class="video-card fade-in">
+      <div class="video-wrapper" onclick="openVideoModal('assets/videos/爆笑场面鬼畜合集.mp4')">
+        <div class="video-cover"><img src="assets/images/covers-video/爆笑场面鬼畜合集封面.jpg" alt="爆笑场面鬼畜合集"></div>
+        <div class="play-btn"></div>
+      </div>
+      <div class="video-title">爆笑场面鬼畜合集</div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: Members -->
+<section id="members" class="section section-light">
+  <h2 class="section-title fade-in">认识学长</h2>
+  <div class="bubble-container" id="bubble-container"></div>
+</section>
+
+<!-- Section 5: Related Shows -->
+<section id="shows" class="section section-dark">
+  <h2 class="section-title fade-in">关联综艺推荐</h2>
+  <div class="shows-row">
+    <div class="show-card fade-in">
+      <div class="show-cover"><img src="assets/images/covers/跳进地理书的旅行.jpg" alt="跳进地理书的旅行"></div>
+      <div class="show-info">
+        <div class="show-name">跳进地理书的旅行</div>
+        <div class="show-desc">学长们踏上地理探索之旅，在壮美山河中感受自然与文化的碰撞。</div>
+        <a class="show-btn" href="https://www.mgtv.com/h/556098.html" target="_blank" rel="noopener">前往观看</a>
+      </div>
+    </div>
+    <div class="show-card fade-in">
+      <div class="show-cover"><img src="assets/images/covers/密室大逃脱大神版.jpg" alt="密室大逃脱大神版"></div>
+      <div class="show-info">
+        <div class="show-name">密室大逃脱大神版</div>
+        <div class="show-desc">学长们挑战高难度密室，在极限推理中展现超强脑力与团队协作。</div>
+        <a class="show-btn" href="https://www.mgtv.com/h/769559.html" target="_blank" rel="noopener noreferrer">前往观看</a>
+      </div>
+    </div>
+    <div class="show-card fade-in">
+      <div class="show-cover"><img src="assets/images/covers/南波万的聚会.jpg" alt="南波万的聚会"></div>
+      <div class="show-info">
+        <div class="show-name">南波万的聚会</div>
+        <div class="show-desc">南波万成员们的轻松聚会，畅聊生活趣事，展现最真实的兄弟情谊。</div>
+        <a class="show-btn" href="https://www.mgtv.com/h/696099.html" target="_blank" rel="noopener">前往观看</a>
+      </div>
+    </div>
+    <div class="show-card fade-in">
+      <div class="show-cover"><img src="assets/images/covers/森林进化论.jpg" alt="森林进化论"></div>
+      <div class="show-info">
+        <div class="show-name">森林进化论</div>
+        <div class="show-desc">全新博弈类节目，学长们在丛林法则中展现最强策略与生存智慧。</div>
+        <a class="show-btn" href="https://www.mgtv.com/h/765028.html" target="_blank" rel="noopener">前往观看</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: CTA -->
+<section id="cta" class="section section-light">
+  <div class="cta-section">
+    <h2 class="section-title fade-in">加入我们</h2>
+    <p class="cta-slogan fade-in">和南波万一起，在真相中寻找光芒</p>
+    <div class="cta-buttons fade-in">
+      <a class="cta-btn cta-mango" href="https://www.mgtv.com/b/820389/23968675.html" target="_blank" rel="noopener">
+        <svg class="cta-icon" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        前往观看
+      </a>
+      <a class="cta-btn cta-weibo" href="https://weibo.com/u/7330616118" target="_blank" rel="noopener noreferrer">
+        <svg class="cta-icon" viewBox="0 0 24 24" fill="white"><path d="M10.7 18.4c-3.2.4-6-.9-6.3-2.9-.3-2 2.1-3.9 5.3-4.3 3.2-.4 6 .9 6.3 2.9.3 2-2.1 3.9-5.3 4.3zm7.8-8.5c-.3-.8-1.2-1.2-2-.9-.8.3-1.2 1.2-.9 2 .3.8 1.2 1.2 2 .9.8-.3 1.2-1.2.9-2zm-1.5-3.6c-.5-1.3-1.9-2-3.2-1.5-1.3.5-2 1.9-1.5 3.2.5 1.3 1.9 2 3.2 1.5 1.3-.5 2-1.9 1.5-3.2zm3.5 1.4c-1-2.6-3.8-4-6.4-3-2.6 1-4 3.8-3 6.4 1 2.6 3.8 4 6.4 3 2.6-1 4-3.8 3-6.4zM9.5 20.5c-3.8.5-7.2-1.4-7.6-4.1-.4-2.8 2.4-5.5 6.2-6 3.8-.5 7.2 1.4 7.6 4.1.4 2.8-2.4 5.5-6.2 6z"/></svg>
+        关注官方微博
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Video Modal -->
+<div class="video-modal-overlay" id="video-modal" onclick="closeVideoModal(event)">
+  <div class="video-modal-content">
+    <button class="video-modal-close" onclick="closeVideoModal()">&times;</button>
+    <video id="video-modal-player" controls></video>
+    <div class="video-modal-error" id="video-modal-error" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- Member Detail Modal -->
+<div class="modal-overlay" id="member-modal">
+  <div class="modal-content" id="modal-content"></div>
+</div>
+
+<!-- Image Lightbox -->
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close">&times;</button>
+  <img id="lightbox-img" src="" alt="放大图片">
+</div>
+
+<script>
+// ===== Member Data (complete from 学长介绍.docx) =====
+const members = [
+  {
+    name: '蒲熠星', title: '逻辑与直觉的化身',
+    avatar: '蒲熠星.jpg',
+    daily: ['蒲熠星_1.jpg','蒲熠星_2.jpg','蒲熠星_3.jpg'],
+    tags: ['南大校草','脑力担当','中二魂','全能学霸','蒲猫猫'],
+    school: '南京大学(本)、约翰霍普金斯大学(硕)',
+    profession: '游戏主播、影评人、演员、歌手、作家',
+    quotes: ['如此年轻的我，很想要去改变世界。','这是一个狼的世界，而你是一只羊。'],
+    careerHighlights: '蝉联《一站到底》六期擂主，成功捧得战神之神奖杯。四川省作家协会会员。出版长篇小说《有人自林中坠落》。《非正式会谈》：作为常驻嘉宾，展现了极高的文化底蕴与观点输出能力。',
+    achievements: [
+      '寻宝之王：在早期寻宝环节，经常通过极少的线索（甚至是玄学直觉）精准定位金条，让导演组怀疑人生。',
+      '阿策回归：在《名侦探学院》多个推理剧本中，作为侦探或凶手时，思维缜密，心理素质极强，是公认的剧情推动核心。',
+      '极速推理王：在《名侦探学院》衍生节目《YES OR NO》中展现了恐怖的推算速度，获得该称号。'
+    ],
+    weibo: 'https://weibo.com/u/2882733894'
+  },
+  {
+    name: '郭文韬', title: '精准执行的解题机器',
+    avatar: '郭文韬.jpg',
+    daily: ['郭文韬_1.jpg','郭文韬_2.jpg','郭文韬_3.jpg'],
+    tags: ['人形计算器','运动全能','逻辑怪','北大校草','高考状元'],
+    school: '北京大学 (光华管理学院)',
+    profession: '跨界艺人、前金融从业者',
+    quotes: ['我们要做的，是在这个不确定的世界里，寻找一种确定的力量。','孤注一掷的前提，是我已经看清了所有的牌。'],
+    careerHighlights: '以青海省理科状元身份考入北大，拥有金融与数学双学位。大学期间主演多部微电影。他是名学圈层中商业价值最高的成员之一，与多个国际知名品牌有深度合作，其知性、稳重的形象深受赞助商喜爱。',
+    achievements: [
+      '孤注一掷：在《寻宝》环节中多次通过计算概率进行"豪赌"并获胜，其冷静程度被戏称为"AI"。',
+      '射箭/运动大魔王：在运动会专题中，展现了职业级的射箭水平和核心力量，是团队的体力与精度双重天花板。',
+      '逻辑闭环：在《森林进化论》等博弈游戏里，他能快速建立数学模型，在第一轮就推算出全场最优解。'
+    ],
+    weibo: 'https://weibo.com/u/3962982466'
+  },
+  {
+    name: '齐思钧', title: '全能掌控与温柔力量',
+    avatar: '齐思钧.jpg',
+    daily: ['齐思钧_1.jpg','齐思钧_2.jpg','齐思钧_3.jpg'],
+    tags: ['全能大管家','高情商担当','齐妈','控场王'],
+    school: '中国传媒大学 (播音系)',
+    profession: '专业主持人',
+    quotes: ['山河错落，你是人间星光；星河滚烫，你是人间梦想。','温柔不是妥协，而是我看清了所有的棱角后，依然愿意给世界一个拥抱。'],
+    careerHighlights: '2019年参加《中央广播电视总台2019主持人大赛》，在"神仙打架"的比赛中展现了过硬的专业素质。从2021年起，连续主持《乘风破浪的姐姐》和《披荆斩棘的哥哥》系列节目，并担纲湖南卫视、芒果TV的多台大型春节联欢晚会及《2025-2026跨年演唱会》等重要晚会。',
+    achievements: [
+      '读心/读局：虽然自谦智力不如状元，但在多人混战游戏中，他总能敏锐洞察每个人的心理状态，通过"攒局"实现多赢。',
+      '《名侦探学院》团魂：他是节目组和成员之间最稳健的桥梁，负责梳理流程，被粉丝称为"永远可以相信齐思钧"。'
+    ],
+    weibo: 'https://weibo.com/u/1808764472'
+  },
+  {
+    name: '周峻炜', title: '掌控全局的幕后操盘手',
+    avatar: '周峻炜.jpg',
+    daily: ['周峻炜_1.jpg','周峻炜_2.jpg','周峻炜_3.jpg'],
+    tags: ['心理学大神','辩论强者','人间理想','全能跨界者'],
+    school: '麦吉尔大学 (心理学/社会学双学位)',
+    profession: '演员、歌手',
+    quotes: ['你要先看清规则，然后利用规则，最后——去打破规则。','不要被所谓的标签，身份或别人的期待，限制了自己的人生。'],
+    careerHighlights: '麦吉尔大学双学位，不仅是演员，更是专业的心理学背景出身。在《辩手》等节目中展现了极强的思辨逻辑。他横跨演员、歌手、综艺嘉宾多个领域。出演过《琉璃》《宁安如梦》等多部热播剧。在《超新星运动会》等综艺中也展现出不俗的运动能力。',
+    achievements: [
+      '心理博弈宗师：在早期《名侦探学院》中，他是绝对的策略核心。最经典的莫过于在博弈类游戏中，通过观察对手的微表情和肢体语言，精准预判对方手中的牌。',
+      '名场面《狼人杀》：逻辑输出极度丝滑，能够不动声色地编织逻辑网，将全场节奏带入自己的预设，是公认的"顶级高玩"。',
+      '全能MVP：早期节目的全能代表，无论是逻辑推理、体能竞技还是艺术表现力，几乎没有短板。'
+    ],
+    weibo: 'https://weibo.com/u/6203188939'
+  },
+  {
+    name: '唐九洲', title: '图形与速度的王者',
+    avatar: '唐九洲.jpg',
+    daily: ['唐九洲_1.jpg','唐九洲_2.jpg','唐九洲_3.jpg'],
+    tags: ['图形达人','reaction王','养成系偶像','气氛粘合剂'],
+    school: '北京邮电大学',
+    profession: '歌手、艺人 (IXFORM成员)',
+    quotes: ['真诚地面对每一个选择，即使选错了，那也是属于我唐九洲的弯路。','虽然没有甜甜的蛋糕，但是有甜甜的你们。'],
+    careerHighlights: '作为 IXFORM 成员正式出道，成功跨界偶像圈，且保持着高智商学霸的独特人设。出道期间参与多部热门综艺录制。从综艺里的"小可爱"，到选秀舞台上的"追梦者"，再到长剧里的"新人演员"——他的每一步都在打破标签，又每一步都在收获新的认可。',
+    achievements: [
+      '图形神迹：在拼图、空间想象、图形逻辑题中，他往往能达成秒杀。最著名的成就是多次在其他成员还没看懂题意时，直接报出答案。',
+      '解谜达人：在密室解谜中，他的计算能力和图形解密是团队逃脱的关键。'
+    ],
+    weibo: 'https://weibo.com/u/2620811727'
+  },
+  {
+    name: '邵明明', title: '打破沉闷的破局者',
+    avatar: '邵明明.jpg',
+    daily: ['邵明明_1.jpg','邵明明_2.jpg','邵明明_3.jpg'],
+    tags: ['气氛组组长','最强辅助','人间真实','邵夸夸'],
+    school: '绵阳师范学院（音乐与表演艺术）',
+    profession: '歌手、演员、主持人',
+    quotes: ['只有邵明明，才能超过邵明明。','笨一点没关系，只要你不放弃，总会有属于你的\'灵光一现\'。'],
+    careerHighlights: '作为《一年级》出道的资深综艺人，不仅在影视、歌唱有所涉猎，更是时尚界的宠儿。2021年参加《创造营2021》，虽然最终止步第42名，但这次跨出舒适圈的尝试也展现了他的勇气。',
+    achievements: [
+      '"气氛之王"：他是名学中不可或缺的"催化剂"。在高智商对决往往陷入沉闷僵局时，他总能通过各种搞怪、戏精表现打破僵局，活跃嘉宾思维。',
+      '密室中的"胆量担当"（反向）：他在密室里的惊吓反应常年贡献名场面，但关键时刻的观察力（尤其是对服化道细节的捕捉）非常出色。',
+      '《名学》第一季元老：在节目初期最艰难的时候，凭借扎实的综艺感稳住了节目调性。'
+    ],
+    weibo: 'https://weibo.com/u/2647822870'
+  },
+  {
+    name: '石凯', title: '逆风翻盘的热血黑马',
+    avatar: '石凯.jpg',
+    daily: ['石凯_1.jpg','石凯_2.jpg','石凯_3.jpg'],
+    tags: ['团宠/团欺','文韬毒唯','养成系歌手','院内体育生'],
+    school: '四川师范大学（声乐系）',
+    profession: '歌手',
+    quotes: ['我虽然莽撞，但我从来不后退。','以前是哥哥们带着我走，以后我想和哥哥们并肩走。'],
+    careerHighlights: '从《声入人心》的青涩少年成长为独立唱作人，多次举办个人巡演，音乐作品具有鲜明的个人态度。参加《披荆斩棘第四季》最终成团，加入滚烫家族，实现从"网络综艺咖"到"主流综艺成团选手"的跨越。',
+    achievements: [
+      '"凯皇封神时刻"：在《名学》第五季、第六季的博弈环节（如《森林进化论》）中，石凯完成了从"团欺"到"战神"的华丽蜕变。他曾多次在孤立无援的情况下，凭借极强的战场直觉和"莽夫"外表下的细腻心思，实现1打N的惊天逆转。',
+      '运动会MVP：在团队竞技中，他的身体素质和拼劲是整个南波万最可靠的底气。',
+      '综艺效果制造机：作为名学的"金句王"，他贡献了无数如"这是可以说的吗"级别的爆梗。'
+    ],
+    weibo: 'https://weibo.com/u/5985666104'
+  },
+  {
+    name: '黄子弘凡', title: '舞台与综艺的双重天才',
+    avatar: '黄子弘凡.jpg',
+    daily: ['黄子弘凡_1.jpg','黄子弘凡_2.jpg','黄子弘凡_3.jpg'],
+    tags: ['现眼包','言出法随','快乐小狗','社交悍匪'],
+    school: '伯克利音乐学院（现代音乐制作专业）',
+    profession: '美声歌手、音乐剧演员',
+    quotes: ['只要我的胜负欲还没熄灭，我就永远处在我的黄金时代。','我觉得在这个世界上，真诚不仅是一种底色，它还是最高级的智商。'],
+    careerHighlights: '在伯克利音乐学院深造，作为国内顶尖的美声跨界歌手，曾登上春晚及多个大型音乐盛典。2025年，国际唱片业协会（IFPI）发布《全球音乐报告》，他作为唯一的中国歌手被收录，并被称为"中国最令人兴奋的Z世代音乐人才之一"。',
+    achievements: [
+      '"名学2.0战神"：在后期加入名学后，凭借极强的胜负欲和反应力迅速统治赛场，是《学院》后期博弈环节中最难缠的对手。',
+      '综艺感巅峰：提供了无数剪辑素材，通过"现眼包"人设将原本紧绷的博弈变得极具观赏性。',
+      '"欧皇"/"锦鲤"——内娱玄学天花板：他是院内最让人不设防的那一个。他从不是智力解谜最强的，但他用"欧皇"般的运气以及背地里下狠功的努力，走出了一条无法复制的花路。'
+    ],
+    weibo: 'https://weibo.com/u/5599239416'
+  },
+  {
+    name: '火树', title: '硬核科学与反转逻辑',
+    avatar: '火树.jpg',
+    daily: ['火树_1.jpg','火树_2.jpg','火树_3.jpg'],
+    tags: ['硬核科学家','三清博士','穷举法代表','游戏之王'],
+    school: '清华大学 (本硕博连读)',
+    profession: '教授级高工、游戏博主、脑综玩家',
+    quotes: ['如果规则有漏洞，那就不叫漏洞，那是留给聪明人的后门。','焦虑通常是因为你脑子里想得太多，而手上的题做得太少。'],
+    careerHighlights: '2006年以泸州市理科状元的身份考入清华大学，完成了本科、硕士、博士的全部学业，硕士和博士阶段在核能与新能源技术研究院研究核安全与反应堆结构，拥有多项国家级科研成果和专利。',
+    achievements: [
+      '"火树定律"：在博弈游戏中，火树往往能提出最正确、最硬核的理论，但也往往因为性格太直被大家联合"做掉"。',
+      '三国杀职业级：在所有涉及身份博弈的游戏中，他看穿底牌的速度极快。',
+      '解谜担当：他不像其他人那样体力强，但面对复杂的数字、机关或逻辑谜题时，火树的思路永远是最清晰、最理科生的那个。'
+    ],
+    weibo: 'https://weibo.com/u/1804773423'
+  },
+  {
+    name: '何运晨', title: '法律严谨下的博弈专家',
+    avatar: '何运晨.jpg',
+    daily: ['何运晨_1.jpg','何运晨_2.jpg','何运晨_3.jpg'],
+    tags: ['律政精英','职场教科书','人间漏勺','严格的法律人'],
+    school: '浙江工业大学法学院（本）、北京航空航天大学法律系（硕）',
+    profession: '律师、艺人',
+    quotes: ['你的人生不是一条既定的笔直轨道。','未来有无限可能，别给自己设限。'],
+    careerHighlights: '不仅在《令人心动的offer》成名，现实中也是执业律师，专业素养极高。2022年8月于上海市锦天城律师事务所首次专职执业，2023年转至北京国枫（上海）律师事务所。2024年出版首部著作《公司法的offer》。',
+    achievements: [
+      '"逻辑陷阱"：在语言博弈和谈判环节，他能利用法律思维抓漏洞，让对手在不知不觉中落入他的逻辑圈套。',
+      '谈判桌上的"说服大师"：何运晨的律师技能点在谈判类游戏中展现得淋漓尽致。对不同的对象采取不同的说服方式，每个策略都精准匹配对手性格，这种因人而异的沟通能力，让他成为学院里最受欢迎的结盟对象。'
+    ],
+    weibo: 'https://weibo.com/u/3925308009'
+  },
+  {
+    name: '曹恩齐', title: '钢琴诗人的静谧反击',
+    avatar: '曹恩齐.jpg',
+    daily: ['曹恩齐_1.jpg','曹恩齐_2.jpg','曹恩齐_3.jpg'],
+    tags: ['钢琴王子','仙子下凡','黄金右手','好感度高','Man哥'],
+    school: '中央音乐学院 (钢琴系)',
+    profession: '演员、歌手',
+    quotes: ['心里的开心与不开心，都要分享才会有意义。','不管生活带给你了什么，还是要积极面对。'],
+    careerHighlights: '曹恩齐的事业版图横跨古典音乐、影视剧、综艺三条线，每一步都走得扎实。钢琴专业水平极高，他的演员之路从"校园男神"起步，一路进化，在《你好，旧时光》中获得广泛认可。2024年，凭借在《很想很想你》中饰演的风雅颂一角，获得"最具挑战男演员奖"。',
+    achievements: [
+      '"扮猪吃老虎"：看似忧郁安静，但在博弈游戏中经常通过边缘化策略（让别人忽略自己）最后反戈一击，拿下胜利。',
+      '钢琴演奏：在学院晚会等环节，一旦坐到钢琴前，其专业气质瞬间改变全场气场。',
+      '丝滑入院：作为后面加入的学长，凭借自己的幽默和脑回路丝滑入院，他被冠以"进院哪有不疯的"、"下到地心"、"突然疯了"等标题，彻底从"仙子"变成了"笑点担当"。'
+    ],
+    weibo: 'https://weibo.com/u/5080118124'
+  },
+  {
+    name: '罗予彤', title: '巾帼不让须眉的脑力女将',
+    avatar: '罗予彤.jpg',
+    daily: ['罗予彤_1.jpg','罗予彤_2.jpg','罗予彤_3.jpg'],
+    tags: ['唯一的二姐','直觉女神','团宠女王','院内雷全员'],
+    school: '武汉大学艺术系影视表演专业',
+    profession: '演员、综艺嘉宾、女团成员',
+    quotes: ['世界很大，但我能走到的地方，就是我的世界。','所有的苦难，只要你说得出来，它就不再是苦难，而是故事。'],
+    careerHighlights: '武汉大学校花级学霸，演技扎实的实力派演员，在多部悬疑、刑侦剧中担纲女主角。2025年，罗予彤参加了芒果TV的王牌竞演综艺《乘风2025》，迎来了事业的全新突破。',
+    achievements: [
+      '冷静推演高光：在《名侦探学院》的多个推理剧本中，她展现了极其细腻的观察力，多次发现男性成员忽略的微小线索，并一举锁定凶手。',
+      '颜值与智商的双重压制：在《寻宝》环节，她的逻辑分析和地形判断能力极其稳健，是"美貌与智慧并重"的代名词。',
+      '在线训"弟"：当蒲熠星、石凯、黄子弘凡等人开始"发疯"或吵作一团时，罗予彤往往是那个冷静地站出来说"你们能不能安静点"的人。这种天然的"统帅力"让她成为节目中不可或缺的"定海神针"。'
+    ],
+    weibo: 'https://weibo.com/u/2304610951'
+  },
+  {
+    name: '李晋晔', title: '温柔且致命的辩论家',
+    avatar: '李晋晔.jpg',
+    daily: ['李晋晔_1.jpg','李晋晔_2.jpg','李晋晔_3.jpg'],
+    tags: ['温润如玉','言语艺术家','晔猫子','班味代言人'],
+    school: '北京外国语大学法学院（本）、美国乔治城大学法学院（硕）',
+    profession: '法律服务工作者、跨界演员',
+    quotes: ['得体，是给自己留的最后的底牌。','温柔是一种选择，而不是一种性格。我选择温柔地对待这个世界，但不代表我没有锋芒。'],
+    careerHighlights: '乔治城大学法学硕士，在《令人心动的offer2》凭借扎实的法学功底和近乎完美的社交礼仪，一路过关斩将，最终获得君合律所的正式Offer。后因身体原因选择离职，成功从法律圈跨界综艺圈，成为少有的能将专业严谨与综艺效果完美结合的嘉宾。',
+    achievements: [
+      '"体面人的绝杀"：在《森林进化论》等博弈游戏中，李晋晔展现了什么叫"温柔地把你干掉"。他说话永远客气得体，但在算计步数和资源整合上精准到令人发指。',
+      '逻辑丝滑输出：因为专业的法律背景，他的每一次复盘和陈述都像是在法庭结案陈词，逻辑链条严密到让对手找不到任何反驳点。',
+      '名学"李老师"：经常能把复杂的游戏规则，用最通俗易懂且优雅的方式拆解给其他成员。'
+    ],
+    weibo: 'https://weibo.com/u/1786881415'
+  }
+];
+
+// ===== Carousel =====
+let currentSlide = 0;
+const slides = document.getElementById('carousel-slides');
+const totalSlides = slides.children.length;
+const dotsContainer = document.getElementById('carousel-dots');
+let autoPlayTimer;
+
+function initCarousel() {
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  }
+  startAutoPlay();
+}
+
+function goToSlide(n) {
+  currentSlide = (n + totalSlides) % totalSlides;
+  slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+  updateDots();
+}
+
+function carouselMove(dir) {
+  goToSlide(currentSlide + dir);
+  resetAutoPlay();
+}
+
+function updateDots() {
+  const dots = dotsContainer.children;
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = 'dot' + (i === currentSlide ? ' active' : '');
+  }
+}
+
+function startAutoPlay() {
+  autoPlayTimer = setInterval(() => goToSlide(currentSlide + 1), 2000);
+}
+
+function resetAutoPlay() {
+  clearInterval(autoPlayTimer);
+  startAutoPlay();
+}
+
+// ===== Video Player =====
+// ===== Video Modal =====
+function openVideoModal(src) {
+  const modal = document.getElementById('video-modal');
+  const player = document.getElementById('video-modal-player');
+  const errorDiv = document.getElementById('video-modal-error');
+  errorDiv.style.display = 'none';
+  player.src = src;
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+
+  const handleError = () => {
+    errorDiv.textContent = '视频加载失败，请检查网络或文件是否存在';
+    errorDiv.style.display = 'block';
+    player.style.display = 'none';
+  };
+
+  player.onerror = handleError;
+  player.play().catch(() => handleError());
+}
+
+function closeVideoModal(e) {
+  if (e && e.target !== e.currentTarget) return;
+  const modal = document.getElementById('video-modal');
+  const player = document.getElementById('video-modal-player');
+  const errorDiv = document.getElementById('video-modal-error');
+  player.pause();
+  player.src = '';
+  player.style.display = 'block';
+  errorDiv.style.display = 'none';
+  modal.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// ===== Bubble Layout =====
+const bubbleColors = [
+  '#ff6b6b','#ffa502','#2ed573','#1e90ff','#a55eea',
+  '#ff4757','#eccc68','#7bed9f','#70a1ff','#cf6a87',
+  '#f78fb3','#3dc1d3','#e77f67'
+];
+
+function createBubbles() {
+  const container = document.getElementById('bubble-container');
+  const containerWidth = container.offsetWidth;
+  
+  // 根据屏幕宽度动态调整布局
+  let cols, rows, containerHeight, jitterFactorX, jitterFactorY, scaleFactor;
+  
+  if (containerWidth < 480) {
+    cols = 3; rows = 5; containerHeight = 900; jitterFactorX = 0.2; jitterFactorY = 0.3; scaleFactor = 0.5;
+  } else if (containerWidth < 768) {
+    cols = 4; rows = 4; containerHeight = 750; jitterFactorX = 0.3; jitterFactorY = 0.4; scaleFactor = 0.65;
+  } else {
+    cols = 5; rows = 3; containerHeight = 700; jitterFactorX = 0.7; jitterFactorY = 0.6; scaleFactor = 1;
+  }
+  
+  container.style.height = containerHeight + 'px';
+
+  const sizes = [110, 95, 105, 85, 100, 90, 115, 80, 95, 105, 85, 100, 90];
+  
+  // 根据屏幕宽度缩小气泡尺寸
+  if (scaleFactor < 1) {
+    sizes.forEach((_, i) => sizes[i] = Math.round(sizes[i] * scaleFactor));
+  }
+  
+  const positions = [];
+  const cellW = containerWidth / cols;
+  const cellH = containerHeight / rows;
+
+  // 根据屏幕宽度调整成员位置
+  const getMemberSlots = () => {
+    if (containerWidth < 480) {
+      return [
+        {col:1, row:0}, // 0 蒲熠星 - 顶部中间
+        {col:0, row:1}, // 1 郭文韬 - 左
+        {col:2, row:1}, // 2 齐思钧 - 右
+        {col:0, row:0}, // 3 周峻炜 - 左上
+        {col:1, row:1}, // 4 唐九洲 - 中
+        {col:2, row:0}, // 5 邵明明 - 右上
+        {col:0, row:2}, // 6 石凯 - 左中
+        {col:2, row:2}, // 7 黄子弘凡 - 右中
+        {col:1, row:2}, // 8 火树 - 中中
+        {col:0, row:3}, // 9 何运晨 - 左下
+        {col:2, row:3}, // 10 曹恩齐 - 右下
+        {col:1, row:3}, // 11 罗予彤 - 中下
+        {col:1, row:4}, // 12 李晋晔 - 底部中间
+      ];
+    } else if (containerWidth < 768) {
+      return [
+        {col:1, row:0}, {col:2, row:0}, {col:0, row:1}, {col:3, row:1},
+        {col:1, row:1}, {col:2, row:1}, {col:0, row:2}, {col:3, row:2},
+        {col:1, row:2}, {col:2, row:2}, {col:0, row:3}, {col:3, row:3},
+        {col:2, row:3}
+      ];
+    }
+    return [
+      {col:3, row:0}, {col:1, row:1}, {col:4, row:0}, {col:0, row:0},
+      {col:2, row:1}, {col:3, row:1}, {col:0, row:1}, {col:4, row:1},
+      {col:2, row:0}, {col:1, row:2}, {col:1, row:0}, {col:3, row:2},
+      {col:0, row:2}
+    ];
+  };
+  
+  const memberSlots = getMemberSlots();
+
+  members.forEach((member, i) => {
+    const size = sizes[i];
+    const color = bubbleColors[i % bubbleColors.length];
+    const slot = memberSlots[i];
+
+    // 根据屏幕宽度调整抖动范围
+    const jitterX = (Math.random() - 0.5) * cellW * jitterFactorX;
+    const jitterY = (Math.random() - 0.5) * cellH * jitterFactorY;
+    let x = cellW * (slot.col + 0.5) + jitterX;
+    let y = cellH * (slot.row + 0.5) + jitterY;
+
+    // Clamp within container
+    x = Math.max(size / 2 + 10, Math.min(containerWidth - size / 2 - 10, x));
+    y = Math.max(size / 2 + 10, Math.min(containerHeight - size / 2 - 10, y));
+    positions.push({ x, y, r: size / 2 });
+
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.style.left = (x - size / 2) + 'px';
+    bubble.style.top = (y - size / 2) + 'px';
+    bubble.style.animationDelay = (i * 0.2) + 's';
+    bubble.onclick = () => openMemberModal(i);
+    bubble.innerHTML = `
+      <div class="bubble-circle" style="width:${size}px;height:${size}px;border-color:${color};box-shadow:0 4px 20px ${color}55;">
+        <img src="assets/images/avatars/${member.avatar}" alt="${member.name}">
+      </div>
+      <span class="bubble-name" style="color:${color}">${member.name}</span>
+    `;
+    container.appendChild(bubble);
+  });
+}
+
+// ===== Member Modal =====
+function openMemberModal(index) {
+  const m = members[index];
+  const modal = document.getElementById('member-modal');
+  const content = document.getElementById('modal-content');
+
+  content.innerHTML = `
+    <button class="modal-close" onclick="closeMemberModal()">&times;</button>
+    <div class="modal-avatar" onclick="openLightbox('assets/images/avatars/${m.avatar}')">
+      <img src="assets/images/avatars/${m.avatar}" alt="${m.name}">
+    </div>
+    <div class="modal-name">${m.name}</div>
+    <div class="modal-subtitle">${m.title}</div>
+    <div class="modal-info">📍 ${m.school}</div>
+    <div class="modal-info">💼 ${m.profession}</div>
+    <div class="modal-daily">
+      ${m.daily.map(p => `<div class="modal-daily-img" onclick="event.stopPropagation();openLightbox('assets/images/daily/${p}')"><img src="assets/images/daily/${p}" alt="${m.name}"></div>`).join('')}
+    </div>
+    <div class="modal-tags">${m.tags.map(t => `<span class="modal-tag">${t}</span>`).join('')}</div>
+    <div class="modal-quotes">${m.quotes.map(q => `<div class="modal-quote-item">"${q}"</div>`).join('')}</div>
+    <div class="modal-section-title">职业高光</div>
+    <p style="font-size:13px;line-height:1.8;color:#555;padding:0 4px;">${m.careerHighlights}</p>
+    <div class="modal-section-title">名学高光成就</div>
+    <div class="modal-achievements"><ul>${m.achievements.map(a => `<li>${a}</li>`).join('')}</ul></div>
+    <a href="${m.weibo}" target="_blank" rel="noopener noreferrer" class="modal-weibo-link">
+      <svg viewBox="0 0 24 24" fill="#e6162d"><path d="M10.7 18.4c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+      <span>关注微博</span>
+    </a>
+  `;
+
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMemberModal() {
+  document.getElementById('member-modal').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('member-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeMemberModal();
+});
+
+// ===== Lightbox =====
+function openLightbox(src) {
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lightbox-img').src = src;
+  lb.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('show');
+  if (!document.getElementById('member-modal').classList.contains('show')) {
+    document.body.style.overflow = '';
+  }
+}
+
+// ===== Scroll Animations =====
+function handleScrollAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+
+// ===== Active Nav =====
+function updateActiveNav() {
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.nav a');
+  let current = '';
+  sections.forEach(section => {
+    if (window.scrollY >= section.offsetTop - 80) current = section.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+  });
+}
+
+
+// ===== Slogan Wave =====
+function initSloganWave() {
+  const el = document.getElementById('hero-slogan');
+  if (!el) return;
+  const text = el.textContent;
+  el.innerHTML = '';
+  [...text].forEach((char, i) => {
+    const span = document.createElement('span');
+    span.textContent = char === ' ' ? '\u2003' : char;
+    span.style.animationDelay = (i * 0.1) + 's';
+    el.appendChild(span);
+  });
+}
+
+// ===== Carousel Image Click =====
+document.addEventListener('click', function(e) {
+  const slideImg = e.target.closest('.hero-carousel .slide img');
+  if (slideImg) {
+    openLightbox(slideImg.src);
+  }
+});
+
+// ===== Init =====
+window.addEventListener('DOMContentLoaded', () => {
+  initCarousel();
+  createBubbles();
+  handleScrollAnimations();
+  initSloganWave();
+  window.addEventListener('scroll', updateActiveNav);
+});
+
+window.addEventListener('resize', () => {
+  document.getElementById('bubble-container').innerHTML = '';
+  createBubbles();
+});
+</script>
+</body>
+</html>
