@@ -196,23 +196,13 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   background: linear-gradient(135deg, #ff9800, #ffb347); color: #fff; padding: 4px 14px;
   border-radius: 20px; font-size: 13px; font-weight: 500;
 }
+.modal-weibo { text-align: center; margin: 12px 0; }
+.modal-weibo a { display: inline-block; background: linear-gradient(135deg, #e6162d, #ff4d4d); color: #fff; padding: 8px 20px; border-radius: 20px; font-size: 13px; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.modal-weibo a:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(230, 22, 45, 0.4); }
 .modal-quotes { margin-bottom: 16px; }
 .modal-quote-item { text-align: center; font-style: italic; font-size: 14px; color: #666; padding: 4px 10px; line-height: 1.7; }
 .modal-section-title { font-size: 15px; font-weight: 700; color: #e65100; margin-bottom: 8px; margin-top: 16px; border-left: 3px solid #ff9800; padding-left: 10px; }
 .modal-achievements ul { padding-left: 18px; font-size: 13px; line-height: 1.8; color: #555; }
-.modal-weibo-link {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  background: linear-gradient(135deg, #e6162d, #ff4d4d);
-  color: #fff; text-decoration: none;
-  padding: 12px 24px; border-radius: 30px;
-  margin-top: 20px; font-weight: 600;
-  transition: transform .2s, box-shadow .2s;
-}
-.modal-weibo-link:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(230, 22, 45, 0.4);
-}
-.modal-weibo-link svg { width: 20px; height: 20px; }
 
 /* Image Lightbox */
 .lightbox-overlay {
@@ -314,6 +304,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .modal-info { font-size: 11px; }
   .modal-daily { gap: 6px; }
   .modal-tag { font-size: 11px; padding: 3px 10px; }
+  .modal-weibo a { padding: 6px 16px; font-size: 12px; }
   .modal-quote-item { font-size: 12px; }
   .modal-section-title { font-size: 13px; margin-top: 12px; }
   .modal-achievements ul { font-size: 12px; }
@@ -938,6 +929,9 @@ function openMemberModal(index) {
     <div class="modal-subtitle">${m.title}</div>
     <div class="modal-info">📍 ${m.school}</div>
     <div class="modal-info">💼 ${m.profession}</div>
+    <div class="modal-weibo">
+      <a href="${m.weibo}" target="_blank" rel="noopener noreferrer">📱 微博主页</a>
+    </div>
     <div class="modal-daily">
       ${m.daily.map(p => `<div class="modal-daily-img" onclick="event.stopPropagation();openLightbox('assets/images/daily/${p}')"><img src="assets/images/daily/${p}" alt="${m.name}"></div>`).join('')}
     </div>
@@ -947,10 +941,6 @@ function openMemberModal(index) {
     <p style="font-size:13px;line-height:1.8;color:#555;padding:0 4px;">${m.careerHighlights}</p>
     <div class="modal-section-title">名学高光成就</div>
     <div class="modal-achievements"><ul>${m.achievements.map(a => `<li>${a}</li>`).join('')}</ul></div>
-    <a href="${m.weibo}" target="_blank" rel="noopener noreferrer" class="modal-weibo-link">
-      <svg viewBox="0 0 24 24" fill="#e6162d"><path d="M10.7 18.4c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-      <span>关注微博</span>
-    </a>
   `;
 
   modal.classList.add('show');
